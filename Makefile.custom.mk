@@ -16,3 +16,12 @@ generate: ## Replace variables on Helm manifests.
 verify:
 	@$(MAKE) generate
 	git diff --exit-code
+
+##@ Test (CEL policies)
+
+# Owned here, as devctl dropped the target from Makefile.gen.chainsaw.mk and
+# .github/workflows/test-kyverno-cel-policies-with-chainsaw.yaml still calls it.
+.PHONY: install-cel-policies
+install-cel-policies: check-kyverno-policies-chart ## Install the chart with the CEL test values.
+	touch tests/cel/chainsaw/values.yaml
+	helm upgrade --install $(KYVERNO_POLICIES_APP_NAME) $(KYVERNO_POLICIES_CHART_DIR) --values ./tests/cel/chainsaw/values.yaml

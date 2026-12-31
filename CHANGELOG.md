@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Add the `install-cel-policies` make target back, in `Makefile.custom.mk`. The CEL chainsaw workflow calls it, and the generated makefile no longer has it.
 - Proxy: add `barman-cloud` to the injected `NO_PROXY`/`no_proxy` so the CloudNativePG operator reaches the barman-cloud plugin at `barman-cloud:9090` without going through the proxy.
 
 ## [0.11.2] - 2026-11-23
