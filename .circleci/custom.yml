@@ -3,7 +3,7 @@ version: 2.1
 jobs:
   verify:
     docker:
-    - image: cimg/base:2026.11
+    - image: cimg/base:2027.01
     steps:
     - checkout
     - run:
